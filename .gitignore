@@ -1,0 +1,19 @@
+# Secrets never go in the repo (they live in Cloudflare secrets)
+.env
+.env.*
+.dev.vars
+*.pem
+*.key
+
+# Tools
+node_modules/
+worker/node_modules/
+.wrangler/
+worker/.wrangler/
+
+# Backups you export from the app (they hold your private journal)
+passport-backup-*.json
+
+# OS clutter
+.DS_Store
+Thumbs.db
