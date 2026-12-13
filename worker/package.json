@@ -1,0 +1,15 @@
+{
+  "name": "passport-push",
+  "private": true,
+  "type": "module",
+  "description": "Sends Comfort Zone Passport reminders with Web Push.",
+  "scripts": {
+    "keys": "node scripts/generate-keys.mjs",
+    "test": "node --test test/*.test.js",
+    "deploy": "wrangler deploy",
+    "logs": "wrangler tail"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}

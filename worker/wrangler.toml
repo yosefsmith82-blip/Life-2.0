@@ -1,0 +1,27 @@
+# Cloudflare Worker that sends Comfort Zone Passport reminders.
+# Docs: https://developers.cloudflare.com/workers/wrangler/configuration/
+
+name = "passport-push"
+main = "src/index.js"
+compatibility_date = "2025-06-01"
+
+# Runs every 15 minutes so reminder times like 12:30 land on time.
+# Free plan: plenty (96 runs a day).
+[triggers]
+crons = ["*/15 * * * *"]
+
+# Stores your phone's push subscription. Create it with:
+#   npx wrangler kv namespace create PUSH_KV
+# then paste the id it prints below.
+[[kv_namespaces]]
+binding = "PUSH_KV"
+id = "PASTE_YOUR_KV_NAMESPACE_ID_HERE"
+
+[vars]
+TIMEZONE = "America/New_York"
+# Put your GitHub Pages address here to only allow calls from your app,
+# e.g. "https://yourname.github.io". "*" allows any site (the access code still protects it).
+ALLOWED_ORIGIN = "*"
+
+# Secrets (NOT in this file, set with `npx wrangler secret put NAME`):
+#   VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY, VAPID_SUBJECT, APP_TOKEN
